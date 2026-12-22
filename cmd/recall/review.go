@@ -13,6 +13,11 @@ import (
 	"github.com/spf13/cobra"
 )
 
+const ratingGuide = `1 Again  I got it wrong or needed a hint.
+2 Hard   I got it right on my own, but struggled.
+3 Good   I got it right after a little thought.
+4 Easy   I got it right immediately, without effort.`
+
 var reviewCmd = &cobra.Command{
 	GroupID: "reviewing",
 	Use:     "review [topic-title]",
@@ -23,7 +28,7 @@ Then rate how well you recalled it. FSRS schedules the next review.
 Without a title, works through today's topics, most overdue first.
 Each rating is saved immediately. Skip a topic with s or end the session with q.
 
-Ratings: 1 Again (forgot), 2 Hard, 3 Good, 4 Easy.
+` + ratingGuide + `
 
 Examples:
   recall review
@@ -83,7 +88,7 @@ func runReviewSession(in io.Reader, out io.Writer, store *storage.Storage, topic
 		if topic.Source != "" {
 			fmt.Fprintf(out, "Source: %s\n", topic.Source)
 		}
-		fmt.Fprintln(out, "\n1 Again (forgot)  2 Hard  3 Good  4 Easy")
+		fmt.Fprintln(out, "\n"+ratingGuide)
 		for {
 			fmt.Fprint(out, "Rating [1-4], [s]kip, [q]uit: ")
 			if !scanner.Scan() {
