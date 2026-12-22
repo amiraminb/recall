@@ -131,11 +131,11 @@ func TestVeryLateReviewStaysBounded(t *testing.T) {
 	f := NewScheduler()
 	card := matureCard(t, f, 2)
 
-	got := f.Review(card, Good, card.Due.AddDate(5, 0, 0))
-	days := int(got.Due.Sub(card.Due.AddDate(5, 0, 0)).Hours() / 24)
+	at := card.Due.AddDate(5, 0, 0)
+	got := f.Review(card, Good, at)
 
-	if days > f.Params.MaximumInterval {
-		t.Errorf("interval %d days exceeds maximum %d", days, f.Params.MaximumInterval)
+	if want := at.AddDate(0, 0, 365); !got.Due.Equal(want) {
+		t.Errorf("very late review due %v, want %v (365 days after review)", got.Due, want)
 	}
 	if math.IsNaN(got.Stability) || math.IsInf(got.Stability, 0) {
 		t.Errorf("stability became %v after a 5-year-late review", got.Stability)

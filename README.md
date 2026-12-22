@@ -19,6 +19,8 @@ recall review                # Review the queue, most overdue first
 Recall from memory **before checking your source**, then rate your answer:
 **1** Again · **2** Hard · **3** Good · **4** Easy.
 Use `s` to skip or `q` to quit; each rating is saved immediately.
+Recall schedules the next review at most 365 days from the day you rate the topic,
+even if the review was overdue.
 
 Sources and tags are optional:
 
